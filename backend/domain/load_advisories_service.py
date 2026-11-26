@@ -30,4 +30,5 @@ def confirm_load(conn, user, data):
     need(metrics['ceiling_kg'] > 0 and metrics['slope'] > 0, '模型没有形成可用的台架载重区间')
     return insert(conn, load_advisories, code=data.code, truck=truck['code'], route=inputs['route'],
         cycle=inputs['cycle'], rms_goal=inputs['rms_goal'], token=data.token,
-        **{key: metrics[key] for key in ('ceiling_kg','slope','validation_mae','exclusion_count','evidence_span')})
+        **{key: metrics[key] for key in ('ceiling_kg','slope','intercept','validation_mae',
+                                         'exclusion_count','evidence_span','evidence_low','evidence_high')})

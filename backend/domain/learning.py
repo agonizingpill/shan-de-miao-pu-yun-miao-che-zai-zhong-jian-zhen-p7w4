@@ -29,6 +29,7 @@ def calculate(data):
     return {
         'ceiling_kg': float(np.floor(ceiling*10)/10), 'slope': round(slope,7),
         'intercept':round(intercept,6),
+        'evidence_low':round(low, 3), 'evidence_high':round(high, 3),
         'validation_mae':round(float(np.mean(np.abs(hold_y-model.predict(hold_X)))),6),
         'exclusion_count':int(np.count_nonzero(np.abs(residual-baseline) > threshold)),
         'evidence_span':f'{low:.1f}–{high:.1f}',
